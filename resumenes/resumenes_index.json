@@ -15,6 +15,10 @@
     "razon_social": "BELETTI CECIL RAMON",
     "archivo": "000005_BELETTI CECIL RAMON.pdf"
   },
+  "000006": {
+    "razon_social": "BELTRAMO SH",
+    "archivo": "000006_BELTRAMO SH.pdf"
+  },
   "000007": {
     "razon_social": "BERTELLO LUIS GASPAR E HIJOS -",
     "archivo": "000007_BERTELLO LUIS GASPAR E HIJOS -.pdf"
@@ -118,6 +122,10 @@
   "000040": {
     "razon_social": "GLERA SA",
     "archivo": "000040_GLERA SA.pdf"
+  },
+  "000041": {
+    "razon_social": "GRANJA DON ALFREDO SRL",
+    "archivo": "000041_GRANJA DON ALFREDO SRL.pdf"
   },
   "000045": {
     "razon_social": "GRANJA SANTA CAMILA SRL",
@@ -335,6 +343,10 @@
     "razon_social": "PANAMBI 144 SRL",
     "archivo": "000150_PANAMBI 144 SRL.pdf"
   },
+  "000154": {
+    "razon_social": "POMBA VICTOR JUAN",
+    "archivo": "000154_POMBA VICTOR JUAN.pdf"
+  },
   "000155": {
     "razon_social": "BAGGINI RAUL",
     "archivo": "000155_BAGGINI RAUL.pdf"
@@ -446,6 +458,10 @@
   "000216": {
     "razon_social": "LAINATTI JULIAN ANDRES",
     "archivo": "000216_LAINATTI JULIAN ANDRES.pdf"
+  },
+  "000221": {
+    "razon_social": "NASIFF EDUARDO JOSE",
+    "archivo": "000221_NASIFF EDUARDO JOSE.pdf"
   },
   "000223": {
     "razon_social": "BARON REMIGIO ANGEL",
@@ -658,6 +674,10 @@
   "000372": {
     "razon_social": "BARACUTEY AGROPECUARIA S.R.L",
     "archivo": "000372_BARACUTEY AGROPECUARIA S.R.L.pdf"
+  },
+  "000374": {
+    "razon_social": "CIPRIAN ALEJANDRO OSCAR",
+    "archivo": "000374_CIPRIAN ALEJANDRO OSCAR.pdf"
   },
   "000375": {
     "razon_social": "CIAN ALFREDO Y JUAN CARLOS",
@@ -906,6 +926,10 @@
   "000574": {
     "razon_social": "CRAVERO GABRIEL MARIA",
     "archivo": "000574_CRAVERO GABRIEL MARIA.pdf"
+  },
+  "000577": {
+    "razon_social": "CORRALES DE CARRILOBO SA",
+    "archivo": "000577_CORRALES DE CARRILOBO SA.pdf"
   },
   "000578": {
     "razon_social": "LA PIARA SRL",
@@ -1427,6 +1451,10 @@
     "razon_social": "PRITCHARD JORGE MARCELO",
     "archivo": "000877_PRITCHARD JORGE MARCELO.pdf"
   },
+  "000880": {
+    "razon_social": "LEÑO S A",
+    "archivo": "000880_LEÑO S A.pdf"
+  },
   "000885": {
     "razon_social": "ROBIN MARIANO MIGUEL",
     "archivo": "000885_ROBIN MARIANO MIGUEL.pdf"
@@ -1575,6 +1603,10 @@
     "razon_social": "MADALU S. R. L.",
     "archivo": "000936_MADALU S. R. L..pdf"
   },
+  "000938": {
+    "razon_social": "BOCCO PABLO JUAN",
+    "archivo": "000938_BOCCO PABLO JUAN.pdf"
+  },
   "000942": {
     "razon_social": "NOVELLI FRANCO MARTIN",
     "archivo": "000942_NOVELLI FRANCO MARTIN.pdf"
@@ -1626,5 +1658,9 @@
   "000958": {
     "razon_social": "NOVA PORK S.A.",
     "archivo": "000958_NOVA PORK S.A..pdf"
+  },
+  "000962": {
+    "razon_social": "FOLLA FABIANA LORENA",
+    "archivo": "000962_FOLLA FABIANA LORENA.pdf"
   }
 }
