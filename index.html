@@ -2885,7 +2885,7 @@ tr:hover td,
     <button class="tab-button" onclick="openTab('tabCobros', this)">Cobranzas</button>
     <button class="tab-button" onclick="openTab('tabVendedores', this)">Resumen general de deuda y cobranza</button>
     <div class="updated updated-dates">
-        <div><strong>Fecha actualización saldos:</strong> 02/12/2026</div>
+        <div><strong>Fecha actualización saldos:</strong> 03/12/2026</div>
         <div><strong>Fecha actualización resúmenes:</strong> <span id="fechaActualizacionResumenes">—</span></div>
     </div>
 </div>
@@ -2924,7 +2924,7 @@ tr:hover td,
                     <th rowspan="2" class="summary-header">
                         <div class="header-title">Resumen de cuenta</div>
                     </th>
-                    <th colspan='3' class='week-group week-current'><div class='period-title'>Saldo actual</div><div class='period-flow'><div class='period-flow-row'><span>Facturado</span><strong>$319.171.038,06</strong></div><div class='period-flow-row'><span>Cobrado</span><strong>$548.780.270,60</strong></div></div></th><th rowspan='2' class='last-payment-header'><div class='period-title'>Fecha último pago</div><div class='small-label'>Sin retenciones</div></th><th rowspan='2' class='payment-loaded-header'><div class='period-title'>Cargado en la cuenta</div><div class='small-label'>Recibo en Tango del último pago</div></th><th rowspan='2' class='week-group credit-header credit-header-first'><div class='period-title'>Exceso en meses</div><div class='small-label'>Saldo total / promedio mensual ene-sep 2026</div><select id='ordenExcesoMeses' class='header-filter sort-filter' onchange="ordenarDeudaPor('exceso')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th rowspan='2' class='week-group credit-header credit-header-last'><div class='period-title'>Estatus</div><div class='small-label'>Al Dia · Con Deuda · Bloquear</div><select id='filtroEstatusCredito' class='header-filter' onchange='filtrarResumenDeuda()'><option value=''>Todos</option><option value='Al Dia'>Al Dia</option><option value='Con Deuda'>Con Deuda</option><option value='Bloquear'>Bloquear</option><option value='Sin referencia'>Sin referencia</option></select></th><th rowspan='2' class='payment-minimum-header'><div class='period-title'>Pago mínimo necesario</div><div class='small-label'>Hasta 1,50 meses</div></th><th rowspan='2' class='central-header'><div class='period-title'>CENTRAL</div><div class='small-label'>Entrega de dosis</div></th>
+                    <th colspan='3' class='week-group week-current'><div class='period-title'>Saldo actual</div><div class='period-flow'><div class='period-flow-row'><span>Facturado</span><strong>$207.166.939,72</strong></div><div class='period-flow-row'><span>Cobrado</span><strong>$352.024.294,72</strong></div></div></th><th rowspan='2' class='last-payment-header'><div class='period-title'>Fecha último pago</div><div class='small-label'>Sin retenciones</div></th><th rowspan='2' class='payment-loaded-header'><div class='period-title'>Cargado en la cuenta</div><div class='small-label'>Recibo en Tango del último pago</div></th><th rowspan='2' class='week-group credit-header credit-header-first'><div class='period-title'>Exceso en meses</div><div class='small-label'>Saldo total / promedio mensual ene-sep 2026</div><select id='ordenExcesoMeses' class='header-filter sort-filter' onchange="ordenarDeudaPor('exceso')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th rowspan='2' class='week-group credit-header credit-header-last'><div class='period-title'>Estatus</div><div class='small-label'>Al Dia · Con Deuda · Bloquear</div><select id='filtroEstatusCredito' class='header-filter' onchange='filtrarResumenDeuda()'><option value=''>Todos</option><option value='Al Dia'>Al Dia</option><option value='Con Deuda'>Con Deuda</option><option value='Bloquear'>Bloquear</option><option value='Sin referencia'>Sin referencia</option></select></th><th rowspan='2' class='payment-minimum-header'><div class='period-title'>Pago mínimo necesario</div><div class='small-label'>Hasta 1,50 meses</div></th><th rowspan='2' class='central-header'><div class='period-title'>CENTRAL</div><div class='small-label'>Entrega de dosis</div></th>
                 </tr>
                 <tr>
                     <th class='current-subcol'><div class='subcol-name'>Vencido</div><div class='header-balance-value current-balance'>$1.284.764.562,39</div><select id='ordenTVencido' class='header-filter sort-filter' onchange="ordenarDeudaPor('vencido')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol'><div class='subcol-name'>Vigente</div><div class='header-balance-value current-balance'>$2.457.399.203,60</div><select id='ordenTVigente' class='header-filter sort-filter' onchange="ordenarDeudaPor('vigente')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol current-subcol-last'><div class='subcol-name'>Total</div><div class='header-balance-value current-balance'>$3.742.163.765,99</div><select id='ordenTTotal' class='header-filter sort-filter' onchange="ordenarDeudaPor('total')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th>
@@ -3031,6 +3031,78 @@ tr:hover td,
             </thead>
             <tbody>
                 
+        <tr class="cobro-data-row" data-monto="61237.86">
+            <td>000001</td>
+            <td class="left">ACEITERA GENERAL DEHEZA SA</td>
+            <td>Retención</td>
+            <td>01/12/2026</td>
+            <td class="num">$61.237,86</td>
+            <td class="left"></td>
+            <td></td>
+            <td>01/12/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="26244.8">
+            <td>000001</td>
+            <td class="left">ACEITERA GENERAL DEHEZA SA</td>
+            <td>Retención</td>
+            <td>01/12/2026</td>
+            <td class="num">$26.244,80</td>
+            <td class="left"></td>
+            <td></td>
+            <td>01/12/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="15525.25">
+            <td>000001</td>
+            <td class="left">ACEITERA GENERAL DEHEZA SA</td>
+            <td>Retención</td>
+            <td>01/12/2026</td>
+            <td class="num">$15.525,25</td>
+            <td class="left"></td>
+            <td></td>
+            <td>01/12/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="7184.35">
+            <td>000001</td>
+            <td class="left">ACEITERA GENERAL DEHEZA SA</td>
+            <td>Retención</td>
+            <td>01/12/2026</td>
+            <td class="num">$7.184,35</td>
+            <td class="left"></td>
+            <td></td>
+            <td>01/12/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="5832.18">
+            <td>000001</td>
+            <td class="left">ACEITERA GENERAL DEHEZA SA</td>
+            <td>Retención</td>
+            <td>01/12/2026</td>
+            <td class="num">$5.832,18</td>
+            <td class="left"></td>
+            <td></td>
+            <td>01/12/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="60.22">
+            <td>000001</td>
+            <td class="left">ACEITERA GENERAL DEHEZA SA</td>
+            <td>Retención</td>
+            <td>01/12/2026</td>
+            <td class="num">$60,22</td>
+            <td class="left"></td>
+            <td></td>
+            <td>01/12/2026</td>
+            <td>NO</td>
+        </tr>
+        
         <tr class="cobro-data-row" data-monto="433688.74">
             <td>000771</td>
             <td class="left">GRANJA ITATI SRL</td>
@@ -3452,7 +3524,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="1500000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>30/11/2026</td>
@@ -3464,7 +3536,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="694747.87">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>30/11/2026</td>
@@ -3476,7 +3548,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="158845.28">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>30/11/2026</td>
@@ -4411,6 +4483,30 @@ tr:hover td,
             <td>NO</td>
         </tr>
         
+        <tr class="cobro-data-row" data-monto="11362.59">
+            <td>000057</td>
+            <td class="left">MIROLU SA</td>
+            <td>Retención</td>
+            <td>30/11/2026</td>
+            <td class="num">$11.362,59</td>
+            <td class="left"></td>
+            <td></td>
+            <td>30/11/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="6492.91">
+            <td>000057</td>
+            <td class="left">MIROLU SA</td>
+            <td>Retención</td>
+            <td>30/11/2026</td>
+            <td class="num">$6.492,91</td>
+            <td class="left"></td>
+            <td></td>
+            <td>30/11/2026</td>
+            <td>NO</td>
+        </tr>
+        
         <tr class="cobro-data-row" data-monto="1061348.66">
             <td>000737</td>
             <td class="left">MORENO MARIANO EDMUNDO</td>
@@ -4723,6 +4819,18 @@ tr:hover td,
             <td>SI</td>
         </tr>
         
+        <tr class="cobro-data-row" data-monto="4057.17">
+            <td>000042</td>
+            <td class="left">GRANJA EL ARTESANO SA</td>
+            <td>Retención</td>
+            <td>28/11/2026</td>
+            <td class="num">$4.057,17</td>
+            <td class="left"></td>
+            <td></td>
+            <td>28/11/2026</td>
+            <td>NO</td>
+        </tr>
+        
         <tr class="cobro-data-row" data-monto="87776.86">
             <td>000213</td>
             <td class="left">BASSANO SA</td>
@@ -4772,7 +4880,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="3000000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>27/11/2026</td>
@@ -4817,6 +4925,18 @@ tr:hover td,
             <td></td>
             <td></td>
             <td>SI</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="149805.99">
+            <td>000088</td>
+            <td class="left">GRANJA LAS 4B SA</td>
+            <td>Retención</td>
+            <td>27/11/2026</td>
+            <td class="num">$149.805,99</td>
+            <td class="left"></td>
+            <td></td>
+            <td>27/11/2026</td>
+            <td>NO</td>
         </tr>
         
         <tr class="cobro-data-row" data-monto="1900000.0">
@@ -5180,7 +5300,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="2143664.24">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>26/11/2026</td>
@@ -5192,7 +5312,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="1000000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>26/11/2026</td>
@@ -5204,7 +5324,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="914541.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>26/11/2026</td>
@@ -5357,6 +5477,18 @@ tr:hover td,
             <td>16894485</td>
             <td>26/11/2026</td>
             <td>SI</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="134535.16">
+            <td>000027</td>
+            <td class="left">ESTABLECIMIENTO LAS CHILCAS SA</td>
+            <td>Retención</td>
+            <td>26/11/2026</td>
+            <td class="num">$134.535,16</td>
+            <td class="left"></td>
+            <td></td>
+            <td>26/11/2026</td>
+            <td>NO</td>
         </tr>
         
         <tr class="cobro-data-row" data-monto="2000000.0">
@@ -5948,7 +6080,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="257104.16">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>25/11/2026</td>
@@ -6133,6 +6265,18 @@ tr:hover td,
             <td>Retención</td>
             <td>25/11/2026</td>
             <td class="num">$8.153,40</td>
+            <td class="left"></td>
+            <td></td>
+            <td>25/11/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="7953.99">
+            <td>000040</td>
+            <td class="left">GLERA SA</td>
+            <td>Retención</td>
+            <td>25/11/2026</td>
+            <td class="num">$7.953,99</td>
             <td class="left"></td>
             <td></td>
             <td>25/11/2026</td>
@@ -7760,7 +7904,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="195000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>20/11/2026</td>
@@ -7961,6 +8105,18 @@ tr:hover td,
             <td></td>
             <td>20/11/2026</td>
             <td>SI</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="256325.07">
+            <td>000868</td>
+            <td class="left">UNIAGRO S A</td>
+            <td>Retención</td>
+            <td>20/11/2026</td>
+            <td class="num">$256.325,07</td>
+            <td class="left"></td>
+            <td></td>
+            <td>20/11/2026</td>
+            <td>NO</td>
         </tr>
         
         <tr class="cobro-data-row" data-monto="5000000.0">
@@ -8228,7 +8384,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="421732.91">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>19/11/2026</td>
@@ -8240,7 +8396,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="10700.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>19/11/2026</td>
@@ -9860,7 +10016,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="1137746.9">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>17/11/2026</td>
@@ -12548,7 +12704,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="1000000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>13/11/2026</td>
@@ -13808,7 +13964,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="1000000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>12/11/2026</td>
@@ -15919,6 +16075,30 @@ tr:hover td,
             <td>NO</td>
         </tr>
         
+        <tr class="cobro-data-row" data-monto="205951.41">
+            <td>000036</td>
+            <td class="left">FUMISEM SA</td>
+            <td>Retención</td>
+            <td>10/11/2026</td>
+            <td class="num">$205.951,41</td>
+            <td class="left"></td>
+            <td></td>
+            <td>10/11/2026</td>
+            <td>NO</td>
+        </tr>
+        
+        <tr class="cobro-data-row" data-monto="159138.76">
+            <td>000036</td>
+            <td class="left">FUMISEM SA</td>
+            <td>Retención</td>
+            <td>10/11/2026</td>
+            <td class="num">$159.138,76</td>
+            <td class="left"></td>
+            <td></td>
+            <td>10/11/2026</td>
+            <td>NO</td>
+        </tr>
+        
         <tr class="cobro-data-row" data-monto="6494.58">
             <td>000726</td>
             <td class="left">SALINAS JUAN ANTONIO</td>
@@ -16256,7 +16436,7 @@ tr:hover td,
         </tr>
         
         <tr class="cobro-data-row" data-monto="980000.0">
-            <td></td>
+            <td>000000</td>
             <td class="left">CLIENTE DESCONOCIDO</td>
             <td>Transferencia</td>
             <td>05/11/2026</td>
