@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Dashboard - Evolución de Cobranzas</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="evolucion_status.js"></script>
 
 <style>
 :root {
@@ -2833,6 +2834,37 @@ tr:hover td,
     text-align: center;
 }
 
+
+/* Evolución status: matriz histórica con códigos y razones fijas */
+.status-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:14px 0; }
+.status-filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.status-filters .header-filter { min-width:170px; max-width:290px; margin:0; }
+.status-kpis { display:flex; gap:12px; flex-wrap:wrap; margin:14px 0 6px; }
+.status-kpi { background:#22212a; border:1px solid #494653; border-radius:10px; padding:12px 18px; min-width:140px; color:#fff; }
+.status-kpi .count { font-size:26px; font-weight:800; display:block; margin-top:3px; }
+.status-kpi small { color:#c8c7d0; font-size:12px; }
+.status-kpi.ok .count { color:#36d782; }
+.status-kpi.warning .count { color:#f1c14c; }
+.status-kpi.blocked .count { color:#ff687d; }
+.status-kpi.changes .count { color:#f50083; }
+.status-history-scroll { overflow:auto; max-height:66vh; border:1px solid #44404c; border-radius:10px; }
+.evolucion-status-table { width:max-content; min-width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+.evolucion-status-table th,.evolucion-status-table td { padding:9px 10px; text-align:center; border-right:1px solid #3a3642; border-bottom:1px solid #3a3642; white-space:nowrap; height:46px; box-sizing:border-box; }
+.evolucion-status-table thead th { position:sticky; top:0; z-index:5; background:#ab0059; color:#fff; font-weight:750; }
+.evolucion-status-table .status-code { position:sticky; left:0; width:106px; min-width:106px; max-width:106px; text-align:center; z-index:3; background:#211f27; font-variant-numeric:tabular-nums; }
+.evolucion-status-table .status-name { position:sticky; left:106px; width:270px; min-width:270px; max-width:270px; text-align:left; z-index:3; background:#211f27; overflow:hidden; text-overflow:ellipsis; }
+.evolucion-status-table thead .status-code,.evolucion-status-table thead .status-name { z-index:7; background:#ab0059; }
+.evolucion-status-table tbody tr:nth-child(even) td:not(.status-code):not(.status-name) { background:#19181e; }
+.evolucion-status-table tbody tr:hover td { filter:brightness(1.15); }
+.evolucion-status-table .status-date { min-width:122px; }
+.status-pill { display:inline-flex; justify-content:center; align-items:center; min-width:98px; border-radius:7px; padding:6px 8px; font-weight:750; }
+.status-pill.st-al-dia { background:#11603c; color:#ecfff4; }
+.status-pill.st-con-deuda { background:#efc342; color:#191307; }
+.status-pill.st-bloqueado { background:#a82c42; color:#fff; }
+.status-pill.st-sin-referencia { background:#4a4853; color:#fff; }
+.status-newest { box-shadow:inset 0 0 0 2px #f50083; }
+.status-detail { color:#a9a7b5; font-size:12px; }
+@media (max-width:800px) { .status-tools { align-items:stretch; } .status-filters { width:100%; } .status-kpi { min-width:120px; flex:1; } }
 </style>
 </head>
 
@@ -2882,6 +2914,7 @@ tr:hover td,
 
 <div class="tabs">
     <button class="tab-button active" onclick="openTab('tabDeuda', this)">Deuda por cliente</button>
+    <button class="tab-button" onclick="openTab('tabEvolucionStatus', this)">Evolución status</button>
     <button class="tab-button" onclick="openTab('tabCobros', this)">Cobranzas</button>
     <button class="tab-button" onclick="openTab('tabVendedores', this)">Resumen general de deuda y cobranza</button>
     <div class="updated updated-dates">
@@ -2943,6 +2976,37 @@ tr:hover td,
 </div>
 </section>
 
+
+<!-- ======================================================
+     EVOLUCION STATUS HISTORICA
+======================================================= -->
+<section id="tabEvolucionStatus" class="tab-content">
+<div class="panel">
+    <h2>Evolución status</h2>
+    <p class="note">Historial de la situación crediticia por cliente. Cada columna es una fecha registrada; el historial no se recalcula. Deslizá la tabla para ver fechas anteriores y posteriores.</p>
+    <div class="status-kpis" id="evolucionStatusKpis">
+        <div class="status-kpi ok">Al día <span class="count" id="histAlDia">—</span></div>
+        <div class="status-kpi warning">Con deuda <span class="count" id="histConDeuda">—</span></div>
+        <div class="status-kpi blocked">Bloqueado <span class="count" id="histBloqueado">—</span></div>
+        <div class="status-kpi changes">Cambios último corte <span class="count" id="histCambios">—</span></div>
+    </div>
+    <p id="fechaUltimoStatus" class="status-detail"></p>
+    <div class="status-tools">
+        <div class="status-filters">
+            <input id="buscarEvolucionStatus" class="header-filter" placeholder="Código o razón social..." oninput="renderEvolucionStatus()" aria-label="Filtrar clientes">
+            <select id="filtroEvolucionEstado" class="header-filter" onchange="renderEvolucionStatus()" aria-label="Estado del último corte">
+                <option value="">Todos los estados</option><option value="Al día">Al día</option><option value="Con deuda">Con deuda</option><option value="Bloqueado">Bloqueado</option><option value="Sin referencia">Sin referencia / No figura</option>
+            </select>
+            <label class="status-detail"><input id="soloCambiosStatus" type="checkbox" onchange="renderEvolucionStatus()"> Solo cambios desde el corte anterior</label>
+        </div>
+        <button type="button" class="download-xlsx-button" onclick="descargarEvolucionStatusXLSX()">↓ Descargar XLSX</button>
+    </div>
+    <div class="status-history-scroll">
+        <table id="tablaEvolucionStatus" class="evolucion-status-table"><thead></thead><tbody></tbody></table>
+    </div>
+    <p id="estadoEvolucionStatus" class="note"></p>
+</div>
+</section>
 
 <!-- ======================================================
      COBRANZAS
@@ -218175,6 +218239,113 @@ function openTab(tabId, button) {
         renderPieVendedores();
     }
 }
+
+function normalizarStatusHistorico(estado) {
+    const valor = String(estado ?? '').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+    if (valor === 'al dia') return 'Al día';
+    if (valor === 'con deuda') return 'Con deuda';
+    if (valor === 'bloquear' || valor === 'bloqueado') return 'Bloqueado';
+    if (valor === 'no figura' || valor === 'sin referencia') return 'Sin referencia';
+    return 'Sin referencia';
+}
+function datosEvolucionFiltrados() {
+    const datos = window.EVOLUCION_STATUS_DATA;
+    if (!datos || !Array.isArray(datos.columnas) || !Array.isArray(datos.filas)) return [];
+    const filtro = (document.getElementById('buscarEvolucionStatus').value || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+    const estado = document.getElementById('filtroEvolucionEstado').value;
+    const cambios = document.getElementById('soloCambiosStatus').checked;
+    return datos.filas.filter(fila => {
+        const texto = (String(fila[0] ?? '') + ' ' + String(fila[1] ?? '')).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+        if (filtro && !texto.includes(filtro)) return false;
+        const n = datos.columnas.length;
+        const ultimo = normalizarStatusHistorico(fila[n-1]);
+        if (estado && ultimo !== estado) return false;
+        if (cambios && (n < 4 || normalizarStatusHistorico(fila[n-2]) === ultimo)) return false;
+        return true;
+    });
+}
+function renderEvolucionStatus() {
+    const tabla = document.getElementById('tablaEvolucionStatus');
+    if (!tabla) return;
+    const datos = window.EVOLUCION_STATUS_DATA;
+    const mensaje = document.getElementById('estadoEvolucionStatus');
+    if (!datos || !Array.isArray(datos.columnas) || datos.columnas.length < 3 || !Array.isArray(datos.filas)) {
+        mensaje.textContent = 'Todavía no hay historial publicado. Ejecutá Actualizar evolucion status.bat.';
+        tabla.querySelector('thead').replaceChildren();
+        tabla.querySelector('tbody').replaceChildren();
+        return;
+    }
+    const totalColumnas = datos.columnas.length;
+    const ultimaFecha = String(datos.columnas[totalColumnas-1] || '').replace(/^STATUS\s*/i,'');
+    document.getElementById('fechaUltimoStatus').textContent = 'Último corte: ' + ultimaFecha + ' · Los estados mostrados corresponden al historial guardado, no al saldo en tiempo real.';
+    const conteo = {'Al día':0, 'Con deuda':0, 'Bloqueado':0};
+    let cambios = 0;
+    datos.filas.forEach(fila => {
+        const actual = normalizarStatusHistorico(fila[totalColumnas-1]);
+        if (Object.prototype.hasOwnProperty.call(conteo,actual)) conteo[actual]++;
+        if (totalColumnas > 3 && normalizarStatusHistorico(fila[totalColumnas-2]) !== actual) cambios++;
+    });
+    document.getElementById('histAlDia').textContent = conteo['Al día'];
+    document.getElementById('histConDeuda').textContent = conteo['Con deuda'];
+    document.getElementById('histBloqueado').textContent = conteo['Bloqueado'];
+    document.getElementById('histCambios').textContent = totalColumnas > 3 ? cambios : '—';
+    const visibles = datosEvolucionFiltrados();
+    const head = tabla.querySelector('thead');
+    head.replaceChildren();
+    const trHead = document.createElement('tr');
+    datos.columnas.forEach((nombre,i) => {
+        const th = document.createElement('th');
+        th.textContent = i === 0 ? 'Código' : i === 1 ? 'Razón social' : String(nombre).replace(/^STATUS\s*/i,'');
+        th.className = i === 0 ? 'status-code' : i === 1 ? 'status-name' : 'status-date';
+        if (i === totalColumnas-1) th.classList.add('status-newest');
+        trHead.appendChild(th);
+    });
+    head.appendChild(trHead);
+    const cuerpo = tabla.querySelector('tbody');
+    cuerpo.replaceChildren();
+    const frag = document.createDocumentFragment();
+    visibles.forEach(fila => {
+        const tr = document.createElement('tr');
+        datos.columnas.forEach((_,i) => {
+            const td = document.createElement('td');
+            if (i < 2) {
+                td.textContent = String(fila[i] ?? '');
+                td.className = i === 0 ? 'status-code' : 'status-name';
+                if (i === 1) td.title = String(fila[i] ?? '');
+            } else {
+                const valor = normalizarStatusHistorico(fila[i]);
+                const pill = document.createElement('span');
+                pill.textContent = valor;
+                pill.className = 'status-pill ' + (valor === 'Al día' ? 'st-al-dia' : valor === 'Con deuda' ? 'st-con-deuda' : valor === 'Bloqueado' ? 'st-bloqueado' : 'st-sin-referencia');
+                if (i === totalColumnas-1) td.classList.add('status-newest');
+                td.appendChild(pill);
+            }
+            tr.appendChild(td);
+        });
+        frag.appendChild(tr);
+    });
+    cuerpo.appendChild(frag);
+    mensaje.textContent = visibles.length + ' clientes visibles de ' + datos.filas.length + ' registrados.';
+}
+function descargarEvolucionStatusXLSX() {
+    if (typeof XLSX === 'undefined') {
+        alert('No se pudo cargar el componente Excel. Verificá tu conexión a Internet.');
+        return;
+    }
+    const datos = window.EVOLUCION_STATUS_DATA;
+    if (!datos || !Array.isArray(datos.columnas)) return;
+    const filas = datosEvolucionFiltrados().map(fila => fila.map((valor,i) => i < 2 ? String(valor ?? '') : normalizarStatusHistorico(valor)));
+    const hoja = XLSX.utils.aoa_to_sheet([datos.columnas, ...filas]);
+    hoja['!cols'] = datos.columnas.map((_,i) => ({wch:i===1?44:i===0?17:19}));
+    for (let i=1;i<=filas.length;i++) {
+        const celda = hoja[XLSX.utils.encode_cell({r:i,c:0})];
+        if (celda) { celda.t = 's'; celda.z = '@'; }
+    }
+    const libro = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(libro, hoja, 'Evolucion status');
+    XLSX.writeFile(libro, 'evolucion_status_' + new Date().toISOString().slice(0,10) + '.xlsx');
+}
+document.addEventListener('DOMContentLoaded', renderEvolucionStatus);
 
 function normalizarTextoJS(texto) {
     return (texto || "")
