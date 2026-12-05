@@ -2856,13 +2856,20 @@ tr:hover td,
 .evolucion-status-table thead .status-code,.evolucion-status-table thead .status-name { z-index:7; background:#ab0059; }
 .evolucion-status-table tbody tr:nth-child(even) td:not(.status-code):not(.status-name) { background:#19181e; }
 .evolucion-status-table tbody tr:hover td { filter:brightness(1.15); }
-.evolucion-status-table .status-date { width:145px; min-width:145px; max-width:145px; }
+.evolucion-status-table .status-date { width:132px; min-width:132px; max-width:132px; }
+.evolucion-status-table thead .status-date { padding:6px 8px 8px; vertical-align:bottom; }
+.status-date-head { display:flex; flex-direction:column; align-items:center; gap:5px; line-height:1.05; }
+.status-date-counts { display:flex; flex-direction:column; gap:2px; font-size:10px; font-weight:800; color:#fff; }
+.status-date-counts span { display:block; white-space:nowrap; }
+.status-date-counts .ok { color:#9af0ae; }
+.status-date-counts .warning { color:#ffd56a; }
+.status-date-counts .blocked { color:#ff8c98; }
+.status-date-label { font-size:12px; font-weight:800; }
 .status-pill { display:inline-flex; justify-content:center; align-items:center; min-width:96px; border-radius:7px; padding:6px 8px; font-weight:750; }
 .status-pill.st-al-dia { background:#11603c; color:#ecfff4; }
 .status-pill.st-con-deuda { background:#efc342; color:#191307; }
 .status-pill.st-bloqueado { background:#a82c42; color:#fff; }
 .status-pill.st-sin-referencia { background:#4a4853; color:#fff; }
-.status-newest { box-shadow:inset 0 0 0 2px #f50083; }
 .status-detail { color:#a9a7b5; font-size:12px; }
 @media (max-width:800px) { .status-tools { align-items:stretch; } .status-filters { width:100%; } .status-kpi { min-width:120px; flex:1; } }
 </style>
@@ -2918,7 +2925,7 @@ tr:hover td,
     <button class="tab-button" onclick="openTab('tabCobros', this)">Cobranzas</button>
     <button class="tab-button" onclick="openTab('tabVendedores', this)">Resumen general de deuda y cobranza</button>
     <div class="updated updated-dates">
-        <div><strong>Fecha actualización saldos:</strong> 04/12/2026</div>
+        <div><strong>Fecha actualización saldos:</strong> 05/12/2026</div>
         <div><strong>Fecha actualización resúmenes:</strong> <span id="fechaActualizacionResumenes">—</span></div>
     </div>
 </div>
@@ -2957,7 +2964,7 @@ tr:hover td,
                     <th rowspan="2" class="summary-header">
                         <div class="header-title">Resumen de cuenta</div>
                     </th>
-                    <th colspan='3' class='week-group week-current'><div class='period-title'>Saldo actual</div><div class='period-flow'><div class='period-flow-row'><span>Facturado</span><strong>$874.976.939,21</strong></div><div class='period-flow-row'><span>Cobrado</span><strong>$729.295.879,29</strong></div></div></th><th rowspan='2' class='last-payment-header'><div class='period-title'>Fecha último pago</div><div class='small-label'>Sin retenciones</div></th><th rowspan='2' class='payment-loaded-header'><div class='period-title'>Cargado en la cuenta</div><div class='small-label'>Recibo en Tango del último pago</div></th><th rowspan='2' class='week-group credit-header credit-header-first'><div class='period-title'>Exceso en meses</div><div class='small-label'>Saldo total / promedio mensual ene-sep 2026</div><select id='ordenExcesoMeses' class='header-filter sort-filter' onchange="ordenarDeudaPor('exceso')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th rowspan='2' class='week-group credit-header credit-header-last'><div class='period-title'>Estatus</div><div class='small-label'>Al Dia · Con Deuda · Bloquear</div><select id='filtroEstatusCredito' class='header-filter' onchange='filtrarResumenDeuda()'><option value=''>Todos</option><option value='Al Dia'>Al Dia</option><option value='Con Deuda'>Con Deuda</option><option value='Bloquear'>Bloquear</option><option value='Sin referencia'>Sin referencia</option></select></th><th rowspan='2' class='payment-minimum-header'><div class='period-title'>Pago mínimo necesario</div><div class='small-label'>Hasta 1,50 meses</div></th><th rowspan='2' class='central-header'><div class='period-title'>CENTRAL</div><div class='small-label'>Entrega de dosis</div></th>
+                    <th colspan='3' class='week-group week-current'><div class='period-title'>Saldo actual</div><div class='period-flow'><div class='period-flow-row'><span>Facturado</span><strong>$874.976.939,21</strong></div><div class='period-flow-row'><span>Cobrado</span><strong>$729.291.822,12</strong></div></div></th><th rowspan='2' class='last-payment-header'><div class='period-title'>Fecha último pago</div><div class='small-label'>Sin retenciones</div></th><th rowspan='2' class='payment-loaded-header'><div class='period-title'>Cargado en la cuenta</div><div class='small-label'>Recibo en Tango del último pago</div></th><th rowspan='2' class='week-group credit-header credit-header-first'><div class='period-title'>Exceso en meses</div><div class='small-label'>Saldo total / promedio mensual ene-sep 2026</div><select id='ordenExcesoMeses' class='header-filter sort-filter' onchange="ordenarDeudaPor('exceso')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th rowspan='2' class='week-group credit-header credit-header-last'><div class='period-title'>Estatus</div><div class='small-label'>Al Dia · Con Deuda · Bloquear</div><select id='filtroEstatusCredito' class='header-filter' onchange='filtrarResumenDeuda()'><option value=''>Todos</option><option value='Al Dia'>Al Dia</option><option value='Con Deuda'>Con Deuda</option><option value='Bloquear'>Bloquear</option><option value='Sin referencia'>Sin referencia</option></select></th><th rowspan='2' class='payment-minimum-header'><div class='period-title'>Pago mínimo necesario</div><div class='small-label'>Hasta 1,50 meses</div></th><th rowspan='2' class='central-header'><div class='period-title'>CENTRAL</div><div class='small-label'>Entrega de dosis</div></th>
                 </tr>
                 <tr>
                     <th class='current-subcol'><div class='subcol-name'>Vencido</div><div class='header-balance-value current-balance'>$1.526.031.385,94</div><select id='ordenTVencido' class='header-filter sort-filter' onchange="ordenarDeudaPor('vencido')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol'><div class='subcol-name'>Vigente</div><div class='header-balance-value current-balance'>$2.271.915.386,65</div><select id='ordenTVigente' class='header-filter sort-filter' onchange="ordenarDeudaPor('vigente')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol current-subcol-last'><div class='subcol-name'>Total</div><div class='header-balance-value current-balance'>$3.797.946.772,59</div><select id='ordenTTotal' class='header-filter sort-filter' onchange="ordenarDeudaPor('total')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th>
@@ -218295,9 +218302,29 @@ function renderEvolucionStatus() {
     const trHead = document.createElement('tr');
     datos.columnas.forEach((nombre,i) => {
         const th = document.createElement('th');
-        th.textContent = i === 0 ? 'Código' : i === 1 ? 'Razón social' : String(nombre).replace(/^STATUS\s*/i,'');
         th.className = i === 0 ? 'status-code' : i === 1 ? 'status-name' : 'status-date';
-        if (i === totalColumnas-1) th.classList.add('status-newest');
+        if (i === 0) {
+            th.textContent = 'Código';
+        } else if (i === 1) {
+            th.textContent = 'Razón social';
+        } else {
+            let alDia = 0, conDeuda = 0, bloqueado = 0;
+            datos.filas.forEach(fila => {
+                const estadoCol = normalizarStatusHistorico(fila[i]);
+                if (estadoCol === 'Al día') alDia++;
+                else if (estadoCol === 'Con deuda') conDeuda++;
+                else if (estadoCol === 'Bloqueado') bloqueado++;
+            });
+            const fechaCol = String(nombre).replace(/^STATUS\s*/i,'');
+            th.innerHTML = `<div class="status-date-head">
+                <div class="status-date-counts">
+                    <span class="ok">Al día: ${alDia}</span>
+                    <span class="warning">Con deuda: ${conDeuda}</span>
+                    <span class="blocked">Bloqueado: ${bloqueado}</span>
+                </div>
+                <div class="status-date-label">${fechaCol}</div>
+            </div>`;
+        }
         trHead.appendChild(th);
     });
     head.appendChild(trHead);
@@ -218317,7 +218344,6 @@ function renderEvolucionStatus() {
                 const pill = document.createElement('span');
                 pill.textContent = valor;
                 pill.className = 'status-pill ' + (valor === 'Al día' ? 'st-al-dia' : valor === 'Con deuda' ? 'st-con-deuda' : valor === 'Bloqueado' ? 'st-bloqueado' : 'st-sin-referencia');
-                if (i === totalColumnas-1) td.classList.add('status-newest');
                 td.appendChild(pill);
             }
             tr.appendChild(td);
