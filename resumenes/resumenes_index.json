@@ -15,9 +15,17 @@
     "razon_social": "BELETTI CECIL RAMON",
     "archivo": "000005_BELETTI CECIL RAMON.pdf"
   },
+  "000006": {
+    "razon_social": "BELTRAMO SH",
+    "archivo": "000006_BELTRAMO SH.pdf"
+  },
   "000007": {
     "razon_social": "BERTELLO LUIS GASPAR E HIJOS -",
     "archivo": "000007_BERTELLO LUIS GASPAR E HIJOS -.pdf"
+  },
+  "000008": {
+    "razon_social": "BRALU SA",
+    "archivo": "000008_BRALU SA.pdf"
   },
   "000009": {
     "razon_social": "BREME HNOS SRL",
@@ -86,6 +94,10 @@
   "000034": {
     "razon_social": "FANO IGNACIO",
     "archivo": "000034_FANO IGNACIO.pdf"
+  },
+  "000035": {
+    "razon_social": "FOREZER SA",
+    "archivo": "000035_FOREZER SA.pdf"
   },
   "000036": {
     "razon_social": "FUMISEM SA",
@@ -262,6 +274,10 @@
   "000121": {
     "razon_social": "ODDI MIGUEL ANGEL",
     "archivo": "000121_ODDI MIGUEL ANGEL.pdf"
+  },
+  "000125": {
+    "razon_social": "RASINO MARIO RICARDO",
+    "archivo": "000125_RASINO MARIO RICARDO.pdf"
   },
   "000128": {
     "razon_social": "POZO DE LA VEGA SA",
@@ -566,6 +582,10 @@
   "000319": {
     "razon_social": "ROBOL NESTOR DANIEL",
     "archivo": "000319_ROBOL NESTOR DANIEL.pdf"
+  },
+  "000320": {
+    "razon_social": "CATTELAN JOSE LUIS",
+    "archivo": "000320_CATTELAN JOSE LUIS.pdf"
   },
   "000324": {
     "razon_social": "REBOTTARO SANTIAGO JAVIER",
@@ -1195,9 +1215,17 @@
     "razon_social": "GRANJA PRODUCIR S.A.S.",
     "archivo": "000784_GRANJA PRODUCIR S.A.S..pdf"
   },
+  "000785": {
+    "razon_social": "TEFI S.A.",
+    "archivo": "000785_TEFI S.A..pdf"
+  },
   "000787": {
     "razon_social": "PEPE ANNIBALI S.A.",
     "archivo": "000787_PEPE ANNIBALI S.A..pdf"
+  },
+  "000788": {
+    "razon_social": "AGROGANADERA LOS TILOS S.R.L.",
+    "archivo": "000788_AGROGANADERA LOS TILOS S.R.L..pdf"
   },
   "000789": {
     "razon_social": "SAN JUAN DE TOTORAL S A",
