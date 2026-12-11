@@ -2846,18 +2846,25 @@ tr:hover td,
 
 
 /* Evolución status: matriz histórica con códigos y razones fijas */
-.status-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:14px 0; }
-.status-filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-.status-filters .header-filter { min-width:170px; max-width:290px; margin:0; }
-.status-kpis { display:flex; gap:12px; flex-wrap:wrap; margin:14px 0 6px; }
-.status-kpi { background:#22212a; border:1px solid #494653; border-radius:10px; padding:12px 18px; min-width:140px; color:#fff; }
-.status-kpi .count { font-size:26px; font-weight:800; display:block; margin-top:3px; }
-.status-kpi small { color:#c8c7d0; font-size:12px; }
+ .status-overview { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:16px; margin:12px 0 6px; }
+.status-chart-panel { background:#22212a; border:1px solid #494653; border-radius:10px; padding:8px 12px; min-width:0; }
+.status-chart-title { font-size:13px; font-weight:750; margin:0 0 4px; }
+.status-chart-scroll { width:100%; overflow-x:auto; }
+.status-chart-scroll svg { display:block; width:100%; height:190px; }
+.status-chart-legend { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#ddd; margin:2px 0; }
+.status-chart-legend span { display:inline-flex; align-items:center; gap:5px; }
+.status-chart-legend i { display:inline-block; width:15px; height:3px; border-radius:2px; }
+.status-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:8px 0; }
+.status-kpis { display:grid; grid-template-columns:repeat(2,minmax(112px,1fr)); gap:7px; margin:0; }
+.status-kpi { background:#22212a; border:1px solid #494653; border-radius:8px; padding:8px 12px; color:#fff; font-size:12px; }
+.status-kpi .count { font-size:20px; font-weight:800; display:block; margin-top:2px; }
 .status-kpi.ok .count { color:#36d782; }
 .status-kpi.warning .count { color:#f1c14c; }
 .status-kpi.blocked .count { color:#ff687d; }
 .status-kpi.history .count { color:#c2d4e9; }
-.status-kpi.changes .count { color:#f50083; }
+.status-kpi-column { min-width:250px; }
+.status-column-filter { display:block; width:100%; min-width:0; box-sizing:border-box; margin-top:6px; padding:4px; font-size:11px; }
+.evolucion-status-table thead .status-code,.evolucion-status-table thead .status-name { vertical-align:bottom; }
 .status-history-scroll { overflow:auto; max-height:66vh; border:1px solid #44404c; border-radius:10px; }
 .evolucion-status-table { width:max-content; min-width:0; border-collapse:separate; border-spacing:0; font-size:13px; }
 .evolucion-status-table th,.evolucion-status-table td { padding:9px 10px; text-align:center; border-right:1px solid #3a3642; border-bottom:1px solid #3a3642; white-space:nowrap; height:46px; box-sizing:border-box; }
@@ -2884,7 +2891,7 @@ tr:hover td,
 .status-pill.st-deuda-historica { background:#43576e; color:#eef5ff; }
 .status-pill.st-sin-referencia { background:#4a4853; color:#fff; }
 .status-detail { color:#a9a7b5; font-size:12px; }
-@media (max-width:800px) { .status-tools { align-items:stretch; } .status-filters { width:100%; } .status-kpi { min-width:120px; flex:1; } }
+@media (max-width:800px) { .status-overview { grid-template-columns:minmax(0,1fr); } .status-kpi-column { min-width:0; } .status-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 </style>
 </head>
 
@@ -2981,7 +2988,7 @@ tr:hover td,
                     <th colspan='3' class='week-group week-current'><div class='period-title'>Saldo actual</div><div class='period-flow'><div class='period-flow-row'><span>Facturado</span><strong>$199.417.773,27</strong></div><div class='period-flow-row'><span>Cobrado</span><strong>$458.411.921,60</strong></div></div></th><th rowspan='2' class='last-payment-header'><div class='period-title'>Fecha último pago</div><div class='small-label'>Sin retenciones</div></th><th rowspan='2' class='payment-loaded-header'><div class='period-title'>Cargado en la cuenta</div><div class='small-label'>Recibo en Tango del último pago</div></th><th rowspan='2' class='week-group credit-header credit-header-first'><div class='period-title'>Exceso en meses</div><div class='small-label'>Saldo total / promedio mensual ene-sep 2026</div><select id='ordenExcesoMeses' class='header-filter sort-filter' onchange="ordenarDeudaPor('exceso')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th rowspan='2' class='week-group credit-header credit-header-last'><div class='period-title'>Estatus</div><div class='small-label'>Al Dia · Con Deuda · Bloquear · Deuda histórica</div><select id='filtroEstatusCredito' class='header-filter' onchange='filtrarResumenDeuda()'><option value=''>Todos</option><option value='Al Dia'>Al Dia</option><option value='Con Deuda'>Con Deuda</option><option value='Bloquear'>Bloquear</option><option value='Deuda histórica'>Deuda histórica</option><option value='Sin referencia'>Sin referencia</option></select></th><th rowspan='2' class='payment-minimum-header'><div class='period-title'>Pago mínimo necesario</div><div class='small-label'>Hasta 1,50 meses</div></th><th rowspan='2' class='central-header'><div class='period-title'>CENTRAL</div><div class='small-label'>Entrega de dosis</div></th>
                 </tr>
                 <tr>
-                    <th class='current-subcol'><div class='subcol-name'>Vencido</div><div class='header-balance-value current-balance'>$1.383.493.866,12</div><select id='ordenTVencido' class='header-filter sort-filter' onchange="ordenarDeudaPor('vencido')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol'><div class='subcol-name'>Vigente</div><div class='header-balance-value current-balance'>$2.071.337.045,67</div><select id='ordenTVigente' class='header-filter sort-filter' onchange="ordenarDeudaPor('vigente')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol current-subcol-last'><div class='subcol-name'>Total</div><div class='header-balance-value current-balance'>$3.454.830.911,79</div><select id='ordenTTotal' class='header-filter sort-filter' onchange="ordenarDeudaPor('total')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th>
+                    <th class='current-subcol'><div class='subcol-name'>Vencido</div><div id='saldoFiltradoVencido' class='header-balance-value current-balance' title='Saldo de los clientes visibles'>$1.383.493.866,12</div><select id='ordenTVencido' class='header-filter sort-filter' onchange="ordenarDeudaPor('vencido')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol'><div class='subcol-name'>Vigente</div><div id='saldoFiltradoVigente' class='header-balance-value current-balance' title='Saldo de los clientes visibles'>$2.071.337.045,67</div><select id='ordenTVigente' class='header-filter sort-filter' onchange="ordenarDeudaPor('vigente')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th><th class='current-subcol current-subcol-last'><div class='subcol-name'>Total</div><div id='saldoFiltradoTotal' class='header-balance-value current-balance' title='Saldo de los clientes visibles'>$3.454.830.911,79</div><select id='ordenTTotal' class='header-filter sort-filter' onchange="ordenarDeudaPor('total')"><option value=''>Ordenar</option><option value='desc'>Mayor a menor</option><option value='asc'>Menor a mayor</option></select></th>
                 </tr>
             </thead>
             <tbody>
@@ -3005,22 +3012,29 @@ tr:hover td,
 <div class="panel">
     <h2>Evolución status</h2>
     <p class="note">Historial de la situación crediticia por cliente. Cada columna es una fecha registrada; el historial no se recalcula. Deslizá la tabla para ver fechas anteriores y posteriores.</p>
-    <div class="status-kpis" id="evolucionStatusKpis">
-        <div class="status-kpi ok">Al día <span class="count" id="histAlDia">—</span></div>
-        <div class="status-kpi warning">Con deuda <span class="count" id="histConDeuda">—</span></div>
-        <div class="status-kpi blocked">Bloqueado <span class="count" id="histBloqueado">—</span></div>
-        <div class="status-kpi history">Deuda histórica <span class="count" id="histDeudaHistorica">—</span></div>
-        <div class="status-kpi changes">Cambios último corte <span class="count" id="histCambios">—</span></div>
-    </div>
-    <p id="fechaUltimoStatus" class="status-detail"></p>
-    <div class="status-tools">
-        <div class="status-filters">
-            <input id="buscarEvolucionStatus" class="header-filter" placeholder="Código o razón social..." oninput="renderEvolucionStatus()" aria-label="Filtrar clientes">
-            <select id="filtroEvolucionEstado" class="header-filter" onchange="renderEvolucionStatus()" aria-label="Estado del último corte">
-                <option value="">Todos los estados</option><option value="Al día">Al día</option><option value="Con deuda">Con deuda</option><option value="Bloqueado">Bloqueado</option><option value="Deuda histórica">Deuda histórica</option><option value="Sin referencia">Sin referencia / No figura</option>
-            </select>
-            <label class="status-detail"><input id="soloCambiosStatus" type="checkbox" onchange="renderEvolucionStatus()"> Solo cambios desde el corte anterior</label>
+    <div class="status-overview">
+        <div class="status-chart-panel">
+            <div class="status-chart-title">Evolución por corte registrado · cantidad de clientes</div>
+            <div class="status-chart-scroll" id="graficoEvolucionStatus"></div>
+            <div class="status-chart-legend">
+                <span><i style="background:#36d782"></i>Al día</span>
+                <span><i style="background:#f1c14c"></i>Con deuda</span>
+                <span><i style="background:#ff687d"></i>Bloqueado</span>
+                <span><i style="background:#c2d4e9"></i>Deuda histórica</span>
+            </div>
         </div>
+        <div class="status-kpi-column">
+            <div class="status-kpis" id="evolucionStatusKpis">
+                <div class="status-kpi ok">Al día <span class="count" id="histAlDia">—</span></div>
+                <div class="status-kpi warning">Con deuda <span class="count" id="histConDeuda">—</span></div>
+                <div class="status-kpi blocked">Bloqueado <span class="count" id="histBloqueado">—</span></div>
+                <div class="status-kpi history">Deuda histórica <span class="count" id="histDeudaHistorica">—</span></div>
+            </div>
+            <p id="fechaUltimoStatus" class="status-detail"></p>
+        </div>
+    </div>
+    <div class="status-tools">
+        <label class="status-detail"><input id="soloCambiosStatus" type="checkbox" onchange="renderFilasEvolucionStatus()"> Solo cambios desde el corte anterior</label>
         <button type="button" class="download-xlsx-button" onclick="descargarEvolucionStatusXLSX()">↓ Descargar XLSX</button>
     </div>
     <div class="status-history-scroll">
@@ -239418,6 +239432,10 @@ function openTab(tabId, button) {
     document.getElementById(tabId).classList.add("active");
     button.classList.add("active");
 
+    if (tabId === "tabEvolucionStatus" && cortesEvolucion.length) {
+        crearGraficoEvolucion(cortesEvolucion);
+    }
+
     if (tabId === "tabVendedores") {
         renderSellerChart();
         renderPieEstado();
@@ -239434,21 +239452,74 @@ function normalizarStatusHistorico(estado) {
     if (valor === 'no figura' || valor === 'sin referencia') return 'Sin referencia';
     return 'Sin referencia';
 }
+let cortesEvolucion = [];
+const categoriasEvolucion = [
+    {nombre:'Al día', color:'#36d782', clase:'ok', id:'histAlDia'},
+    {nombre:'Con deuda', color:'#f1c14c', clase:'warning', id:'histConDeuda'},
+    {nombre:'Bloqueado', color:'#ff687d', clase:'blocked', id:'histBloqueado'},
+    {nombre:'Deuda histórica', color:'#c2d4e9', clase:'history', id:'histDeudaHistorica'}
+];
 function datosEvolucionFiltrados() {
     const datos = window.EVOLUCION_STATUS_DATA;
     if (!datos || !Array.isArray(datos.columnas) || !Array.isArray(datos.filas)) return [];
-    const filtro = (document.getElementById('buscarEvolucionStatus').value || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
-    const estado = document.getElementById('filtroEvolucionEstado').value;
+    const filtros = Array.from(document.querySelectorAll('#tablaEvolucionStatus .status-column-filter'))
+        .map(control => ({columna:Number(control.dataset.columna), valor:control.value}))
+        .filter(filtro => filtro.valor !== '');
     const cambios = document.getElementById('soloCambiosStatus').checked;
     return datos.filas.filter(fila => {
-        const texto = (String(fila[0] ?? '') + ' ' + String(fila[1] ?? '')).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
-        if (filtro && !texto.includes(filtro)) return false;
+        for (const filtro of filtros) {
+            if (filtro.columna < 2) {
+                if (!normalizarTextoJS(fila[filtro.columna]).includes(normalizarTextoJS(filtro.valor))) return false;
+            } else if (normalizarStatusHistorico(fila[filtro.columna]) !== filtro.valor) return false;
+        }
         const n = datos.columnas.length;
-        const ultimo = normalizarStatusHistorico(fila[n-1]);
-        if (estado && ultimo !== estado) return false;
-        if (cambios && (n < 4 || normalizarStatusHistorico(fila[n-2]) === ultimo)) return false;
+        if (cambios && (n < 4 || normalizarStatusHistorico(fila[n-2]) === normalizarStatusHistorico(fila[n-1]))) return false;
         return true;
     });
+}
+function crearGraficoEvolucion(cortes) {
+    const contenedor = document.getElementById('graficoEvolucionStatus');
+    contenedor.replaceChildren();
+    if (!cortes.length) return;
+    const ancho = Math.max(620, contenedor.clientWidth || 0, 88 * cortes.length + 62);
+    const alto = 190, izq = 43, der = 25, arriba = 12, abajo = 30;
+    const maximo = Math.max(1,...cortes.flatMap(corte => categoriasEvolucion.map(cat => corte.conteo[cat.nombre])));
+    const pasoBruto = maximo/4;
+    const magnitud = Math.pow(10,Math.floor(Math.log10(Math.max(1,pasoBruto))));
+    const paso = Math.ceil(([1,2,2.5,5,10].find(v=>v*magnitud>=pasoBruto)||10)*magnitud);
+    const techo = Math.ceil(maximo/paso)*paso;
+    const x = i => cortes.length === 1 ? (izq+ancho-der)/2 : izq+(ancho-izq-der)*i/(cortes.length-1);
+    const y = v => arriba + (alto-arriba-abajo)*(1-v/techo);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 '+ancho+' '+alto);
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label','Cantidad global de clientes por estatus y corte histórico');
+    svg.style.minWidth = Math.max(620,88*cortes.length+62)+'px';
+    // Mantener el gráfico legible y desplazable cuando se agregan fechas.
+    function elemento(tag, attrs, texto) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+        Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
+        if (texto !== undefined) el.textContent = texto;
+        return el;
+    }
+    for (let i=0;i<=Math.round(techo/paso);i++) {
+        const valor=i*paso;
+        svg.appendChild(elemento('line',{x1:izq,y1:y(valor),x2:ancho-der,y2:y(valor),stroke:'#484550','stroke-width':1}));
+        svg.appendChild(elemento('text',{x:izq-7,y:y(valor)+4,fill:'#d1cfd8','font-size':10,'text-anchor':'end'},String(valor)));
+    }
+    cortes.forEach((corte,i)=>{
+        svg.appendChild(elemento('text',{x:x(i),y:alto-9,fill:'#ddd','font-size':10,'text-anchor':cortes.length===1?'middle':i===0?'start':i===cortes.length-1?'end':'middle'},corte.fecha));
+    });
+    categoriasEvolucion.forEach(cat=>{
+        const puntos=cortes.map((c,i)=>x(i)+','+y(c.conteo[cat.nombre])).join(' ');
+        svg.appendChild(elemento('polyline',{points:puntos,fill:'none',stroke:cat.color,'stroke-width':2.3,'stroke-linejoin':'round','stroke-linecap':'round'}));
+        cortes.forEach((c,i)=>{
+            const punto=elemento('circle',{cx:x(i),cy:y(c.conteo[cat.nombre]),r:3.3,fill:cat.color,stroke:'#22212a','stroke-width':1});
+            punto.appendChild(elemento('title',{},c.fecha+' · '+cat.nombre+': '+c.conteo[cat.nombre]));
+            svg.appendChild(punto);
+        });
+    });
+    contenedor.appendChild(svg);
 }
 function renderEvolucionStatus() {
     const tabla = document.getElementById('tablaEvolucionStatus');
@@ -239461,55 +239532,74 @@ function renderEvolucionStatus() {
         tabla.querySelector('tbody').replaceChildren();
         return;
     }
-    const totalColumnas = datos.columnas.length;
-    const ultimaFecha = String(datos.columnas[totalColumnas-1] || '').replace(/^STATUS\s*/i,'');
-    document.getElementById('fechaUltimoStatus').textContent = 'Último corte: ' + ultimaFecha + ' · Los estados mostrados corresponden al historial guardado, no al saldo en tiempo real.';
-    const conteo = {'Al día':0, 'Con deuda':0, 'Bloqueado':0, 'Deuda histórica':0};
-    let cambios = 0;
-    datos.filas.forEach(fila => {
-        const actual = normalizarStatusHistorico(fila[totalColumnas-1]);
-        if (Object.prototype.hasOwnProperty.call(conteo,actual)) conteo[actual]++;
-        if (totalColumnas > 3 && normalizarStatusHistorico(fila[totalColumnas-2]) !== actual) cambios++;
+    const cortes = datos.columnas.slice(2).map((nombre,j)=>{
+        const conteo=Object.fromEntries(categoriasEvolucion.map(cat=>[cat.nombre,0]));
+        datos.filas.forEach(fila=>{
+            const estado=normalizarStatusHistorico(fila[j+2]);
+            if (Object.prototype.hasOwnProperty.call(conteo,estado)) conteo[estado]++;
+        });
+        return {fecha:String(nombre).replace(/^STATUS\s*/i,''),conteo};
     });
-    document.getElementById('histAlDia').textContent = conteo['Al día'];
-    document.getElementById('histConDeuda').textContent = conteo['Con deuda'];
-    document.getElementById('histBloqueado').textContent = conteo['Bloqueado'];
-    document.getElementById('histDeudaHistorica').textContent = conteo['Deuda histórica'];
-    document.getElementById('histCambios').textContent = totalColumnas > 3 ? cambios : '—';
-    const visibles = datosEvolucionFiltrados();
+    const ultimo=cortes[cortes.length-1];
+    document.getElementById('fechaUltimoStatus').textContent = 'Último corte: '+ultimo.fecha+' · Totales globales del historial.';
+    categoriasEvolucion.forEach(cat=>document.getElementById(cat.id).textContent=ultimo.conteo[cat.nombre]);
+    cortesEvolucion = cortes;
+    crearGraficoEvolucion(cortes);
     const head = tabla.querySelector('thead');
     head.replaceChildren();
     const trHead = document.createElement('tr');
     datos.columnas.forEach((nombre,i) => {
         const th = document.createElement('th');
         th.className = i === 0 ? 'status-code' : i === 1 ? 'status-name' : 'status-date';
-        if (i === 0) {
-            th.textContent = 'Código';
-        } else if (i === 1) {
-            th.textContent = 'Razón social';
+        let control;
+        if (i < 2) {
+            th.textContent = i === 0 ? 'Código' : 'Razón social';
+            control=document.createElement('input');
+            control.type='text';
+            control.placeholder='Filtrar...';
+            control.setAttribute('aria-label',i===0?'Filtrar código':'Filtrar razón social');
+            control.addEventListener('input',renderFilasEvolucionStatus);
         } else {
-            let alDia = 0, conDeuda = 0, bloqueado = 0, deudaHistorica = 0;
-            datos.filas.forEach(fila => {
-                const estadoCol = normalizarStatusHistorico(fila[i]);
-                if (estadoCol === 'Al día') alDia++;
-                else if (estadoCol === 'Con deuda') conDeuda++;
-                else if (estadoCol === 'Bloqueado') bloqueado++;
-                else if (estadoCol === 'Deuda histórica') deudaHistorica++;
+            const corte=cortes[i-2];
+            const bloque=document.createElement('div');
+            bloque.className='status-date-head';
+            const counts=document.createElement('div');
+            counts.className='status-date-counts';
+            categoriasEvolucion.forEach(cat=>{
+                const span=document.createElement('span');
+                span.className=cat.clase;
+                span.textContent=cat.nombre+': '+corte.conteo[cat.nombre];
+                counts.appendChild(span);
             });
-            const fechaCol = String(nombre).replace(/^STATUS\s*/i,'');
-            th.innerHTML = `<div class="status-date-head">
-                <div class="status-date-counts">
-                    <span class="ok">Al día: ${alDia}</span>
-                    <span class="warning">Con deuda: ${conDeuda}</span>
-                    <span class="blocked">Bloqueado: ${bloqueado}</span>
-                    <span class="history">Deuda histórica: ${deudaHistorica}</span>
-                </div>
-                <div class="status-date-label">${fechaCol}</div>
-            </div>`;
+            const fecha=document.createElement('div');
+            fecha.className='status-date-label';
+            fecha.textContent=corte.fecha;
+            bloque.append(counts,fecha);
+            th.appendChild(bloque);
+            control=document.createElement('select');
+            control.setAttribute('aria-label','Filtrar estatus '+corte.fecha);
+            ['',...categoriasEvolucion.map(cat=>cat.nombre),'Sin referencia'].forEach(valor=>{
+                const opcion=document.createElement('option');
+                opcion.value=valor;
+                opcion.textContent=valor||'Todos';
+                control.appendChild(opcion);
+            });
+            control.addEventListener('change',renderFilasEvolucionStatus);
         }
+        control.className='header-filter status-column-filter';
+        control.dataset.columna=String(i);
+        th.appendChild(control);
         trHead.appendChild(th);
     });
     head.appendChild(trHead);
+    renderFilasEvolucionStatus();
+}
+function renderFilasEvolucionStatus() {
+    const tabla=document.getElementById('tablaEvolucionStatus');
+    const datos=window.EVOLUCION_STATUS_DATA;
+    const mensaje=document.getElementById('estadoEvolucionStatus');
+    if (!tabla || !datos || !Array.isArray(datos.filas) || !Array.isArray(datos.columnas)) return;
+    const visibles=datosEvolucionFiltrados();
     const cuerpo = tabla.querySelector('tbody');
     cuerpo.replaceChildren();
     const frag = document.createDocumentFragment();
@@ -239571,6 +239661,7 @@ function filtrarResumenDeuda() {
     const estatusSelector = document.getElementById("filtroEstatusCredito");
     const estatus = estatusSelector ? estatusSelector.value : "";
 
+    const saldo = {tvencido:0, tvigente:0, ttotal:0};
     document.querySelectorAll("#tablaResumenDeuda tbody tr").forEach(row => {
         const codigoFila = normalizarTextoJS(row.dataset.codigo);
         const razonFila = normalizarTextoJS(row.dataset.razon);
@@ -239583,6 +239674,17 @@ function filtrarResumenDeuda() {
         const okEstatus = !estatus || estatusFila === estatus;
 
         row.hidden = !(okCodigo && okRazon && okVendedor && okEstatus);
+        if (!row.hidden) {
+            Object.keys(saldo).forEach(clave => {
+                const monto=Number(row.dataset[clave]);
+                if (Number.isFinite(monto)) saldo[clave]+=monto;
+            });
+        }
+    });
+    const formato = new Intl.NumberFormat("es-AR", {minimumFractionDigits:2, maximumFractionDigits:2});
+    [["saldoFiltradoVencido","tvencido"],["saldoFiltradoVigente","tvigente"],["saldoFiltradoTotal","ttotal"]].forEach(([id,clave]) => {
+        const celda=document.getElementById(id);
+        if (celda) celda.textContent="$"+formato.format(Math.abs(saldo[clave])<0.005?0:saldo[clave]);
     });
 }
 
