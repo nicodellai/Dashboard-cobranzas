@@ -2850,7 +2850,7 @@ tr:hover td,
 .status-chart-panel { background:#22212a; border:1px solid #494653; border-radius:10px; padding:8px 12px; min-width:0; }
 .status-chart-title { font-size:13px; font-weight:750; margin:0 0 4px; }
 .status-chart-scroll { width:100%; overflow-x:auto; }
-.status-chart-scroll svg { display:block; width:100%; height:460px; }
+.status-chart-scroll svg { display:block; width:100%; height:640px; }
 .status-chart-legend { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#ddd; margin:2px 0; }
 .status-chart-legend span { display:inline-flex; align-items:center; gap:5px; }
 .status-chart-legend i { display:inline-block; width:15px; height:3px; border-radius:2px; }
@@ -239483,13 +239483,15 @@ function crearGraficoEvolucion(cortes) {
     const contenedor = document.getElementById('graficoEvolucionStatus');
     contenedor.replaceChildren();
     if (!cortes.length) return;
-    const anchoMinimo = Math.max(620, 100 * cortes.length + 92);
+    const posiciones = 10;
+    const anchoMinimo = 100 * posiciones + 92;
     const ancho = Math.max(anchoMinimo, contenedor.clientWidth || 0);
-    const alto = 460, izq = 48, der = 40, arriba = 24, abajo = 36;
+    const alto = 640, izq = 48, der = 40, arriba = 24, abajo = 36;
     const maximo = Math.max(1,...cortes.flatMap(corte => categoriasEvolucion.map(cat => corte.conteo[cat.nombre])));
-    const paso = 100;
+    const paso = 50;
     const techo = Math.max(paso, Math.ceil(maximo/paso)*paso);
-    const x = i => cortes.length === 1 ? (izq+ancho-der)/2 : izq+(ancho-izq-der)*i/(cortes.length-1);
+    // Reservar las diez posiciones incluso con menos cortes registrados.
+    const x = i => izq+(ancho-izq-der)*i/(posiciones-1);
     const y = v => arriba + (alto-arriba-abajo)*(1-v/techo);
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 '+ancho+' '+alto);
@@ -239543,7 +239545,7 @@ function crearGraficoEvolucion(cortes) {
             const base=Math.max(minimo,Math.min(maxEtiqueta-(etiquetas.length-1)*separacion,g.suma/g.n));
             for(let j=g.inicio;j<=g.fin;j++) etiquetas[j].pos=base+j*separacion;
         });
-        const aIzquierda=i===cortes.length-1 && cortes.length>1;
+        const aIzquierda=i===posiciones-1;
         const direccion=aIzquierda?-1:1;
         const xp=x(i), xt=xp+direccion*13;
         etiquetas.forEach(e=>{
