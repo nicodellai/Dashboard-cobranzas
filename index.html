@@ -2850,7 +2850,7 @@ tr:hover td,
 .status-chart-panel { background:#22212a; border:1px solid #494653; border-radius:10px; padding:8px 12px; min-width:0; }
 .status-chart-title { font-size:13px; font-weight:750; margin:0 0 4px; }
 .status-chart-scroll { width:100%; overflow-x:auto; }
-.status-chart-scroll svg { display:block; width:100%; height:190px; }
+.status-chart-scroll svg { display:block; width:100%; height:460px; }
 .status-chart-legend { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#ddd; margin:2px 0; }
 .status-chart-legend span { display:inline-flex; align-items:center; gap:5px; }
 .status-chart-legend i { display:inline-block; width:15px; height:3px; border-radius:2px; }
@@ -3014,7 +3014,7 @@ tr:hover td,
     <p class="note">Historial de la situación crediticia por cliente. Cada columna es una fecha registrada; el historial no se recalcula. Deslizá la tabla para ver fechas anteriores y posteriores.</p>
     <div class="status-overview">
         <div class="status-chart-panel">
-            <div class="status-chart-title">Evolución por corte registrado · cantidad de clientes</div>
+            <div class="status-chart-title">Evolución por corte registrado · cantidad de clientes · últimos 10 cortes</div>
             <div class="status-chart-scroll" id="graficoEvolucionStatus"></div>
             <div class="status-chart-legend">
                 <span><i style="background:#36d782"></i>Al día</span>
@@ -239478,23 +239478,24 @@ function datosEvolucionFiltrados() {
     });
 }
 function crearGraficoEvolucion(cortes) {
+    // Solo el gráfico usa una ventana de diez cortes; la tabla conserva todo el historial.
+    cortes = cortes.slice(-10);
     const contenedor = document.getElementById('graficoEvolucionStatus');
     contenedor.replaceChildren();
     if (!cortes.length) return;
-    const ancho = Math.max(620, contenedor.clientWidth || 0, 88 * cortes.length + 62);
-    const alto = 190, izq = 43, der = 25, arriba = 12, abajo = 30;
+    const anchoMinimo = Math.max(620, 100 * cortes.length + 92);
+    const ancho = Math.max(anchoMinimo, contenedor.clientWidth || 0);
+    const alto = 460, izq = 48, der = 40, arriba = 24, abajo = 36;
     const maximo = Math.max(1,...cortes.flatMap(corte => categoriasEvolucion.map(cat => corte.conteo[cat.nombre])));
-    const pasoBruto = maximo/4;
-    const magnitud = Math.pow(10,Math.floor(Math.log10(Math.max(1,pasoBruto))));
-    const paso = Math.ceil(([1,2,2.5,5,10].find(v=>v*magnitud>=pasoBruto)||10)*magnitud);
-    const techo = Math.ceil(maximo/paso)*paso;
+    const paso = 100;
+    const techo = Math.max(paso, Math.ceil(maximo/paso)*paso);
     const x = i => cortes.length === 1 ? (izq+ancho-der)/2 : izq+(ancho-izq-der)*i/(cortes.length-1);
     const y = v => arriba + (alto-arriba-abajo)*(1-v/techo);
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 '+ancho+' '+alto);
     svg.setAttribute('role','img');
     svg.setAttribute('aria-label','Cantidad global de clientes por estatus y corte histórico');
-    svg.style.minWidth = Math.max(620,88*cortes.length+62)+'px';
+    svg.style.minWidth = anchoMinimo+'px';
     // Mantener el gráfico legible y desplazable cuando se agregan fechas.
     function elemento(tag, attrs, texto) {
         const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -239505,18 +239506,58 @@ function crearGraficoEvolucion(cortes) {
     for (let i=0;i<=Math.round(techo/paso);i++) {
         const valor=i*paso;
         svg.appendChild(elemento('line',{x1:izq,y1:y(valor),x2:ancho-der,y2:y(valor),stroke:'#484550','stroke-width':1}));
-        svg.appendChild(elemento('text',{x:izq-7,y:y(valor)+4,fill:'#d1cfd8','font-size':10,'text-anchor':'end'},String(valor)));
+        svg.appendChild(elemento('text',{x:izq-7,y:y(valor)+4,fill:'#d1cfd8','font-size':12,'text-anchor':'end'},String(valor)));
     }
     cortes.forEach((corte,i)=>{
-        svg.appendChild(elemento('text',{x:x(i),y:alto-9,fill:'#ddd','font-size':10,'text-anchor':cortes.length===1?'middle':i===0?'start':i===cortes.length-1?'end':'middle'},corte.fecha));
+        svg.appendChild(elemento('text',{x:x(i),y:alto-9,fill:'#ddd','font-size':12,'text-anchor':'middle'},corte.fecha));
     });
     categoriasEvolucion.forEach(cat=>{
         const puntos=cortes.map((c,i)=>x(i)+','+y(c.conteo[cat.nombre])).join(' ');
         svg.appendChild(elemento('polyline',{points:puntos,fill:'none',stroke:cat.color,'stroke-width':2.3,'stroke-linejoin':'round','stroke-linecap':'round'}));
         cortes.forEach((c,i)=>{
-            const punto=elemento('circle',{cx:x(i),cy:y(c.conteo[cat.nombre]),r:3.3,fill:cat.color,stroke:'#22212a','stroke-width':1});
+            const punto=elemento('circle',{cx:x(i),cy:y(c.conteo[cat.nombre]),r:4,fill:cat.color,stroke:'#22212a','stroke-width':1});
             punto.appendChild(elemento('title',{},c.fecha+' · '+cat.nombre+': '+c.conteo[cat.nombre]));
             svg.appendChild(punto);
+        });
+    });
+    // Las etiquetas quedan junto a los puntos, con separación vertical
+    // automática cuando dos o más categorías tienen valores cercanos.
+    cortes.forEach((corte,i)=>{
+        const etiquetas = categoriasEvolucion.map(cat=>({
+            cat, valor:corte.conteo[cat.nombre], real:y(corte.conteo[cat.nombre])
+        })).sort((a,b)=>a.real-b.real);
+        const separacion=19;
+        // Agrupar etiquetas cercanas y centrar cada grupo respecto de sus
+        // puntos reales; luego limitar su posición al área disponible.
+        const grupos=[];
+        etiquetas.forEach((e,j)=>{
+            grupos.push({inicio:j,fin:j,suma:e.real-9-j*separacion,n:1});
+            while (grupos.length>1) {
+                const b=grupos[grupos.length-1], a=grupos[grupos.length-2];
+                if (a.suma/a.n <= b.suma/b.n) break;
+                grupos.splice(-2,2,{inicio:a.inicio,fin:b.fin,suma:a.suma+b.suma,n:a.n+b.n});
+            }
+        });
+        const minimo=arriba-8, maxEtiqueta=alto-abajo+8;
+        grupos.forEach(g=>{
+            const base=Math.max(minimo,Math.min(maxEtiqueta-(etiquetas.length-1)*separacion,g.suma/g.n));
+            for(let j=g.inicio;j<=g.fin;j++) etiquetas[j].pos=base+j*separacion;
+        });
+        const aIzquierda=i===cortes.length-1 && cortes.length>1;
+        const direccion=aIzquierda?-1:1;
+        const xp=x(i), xt=xp+direccion*13;
+        etiquetas.forEach(e=>{
+            if(Math.abs(e.pos-e.real)>12){
+                svg.appendChild(elemento('line',{x1:xp+direccion*4,y1:e.real,x2:xt-direccion*3,y2:e.pos,stroke:e.cat.color,'stroke-width':1,opacity:.8}));
+            }
+            const texto=elemento('text',{
+                x:xt,y:e.pos+4,fill:e.cat.color,'font-size':12,'font-weight':750,
+                'text-anchor':aIzquierda?'end':'start',stroke:'#22212a','stroke-width':3,
+                'paint-order':'stroke fill','stroke-linejoin':'round',
+                'data-valor-estatus':e.cat.nombre,'data-fecha':corte.fecha
+            },String(e.valor));
+            texto.appendChild(elemento('title',{},corte.fecha+' · '+e.cat.nombre+': '+e.valor));
+            svg.appendChild(texto);
         });
     });
     contenedor.appendChild(svg);
