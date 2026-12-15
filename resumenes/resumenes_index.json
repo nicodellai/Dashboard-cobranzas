@@ -27,6 +27,10 @@
     "razon_social": "BREME HNOS SRL",
     "archivo": "000009_BREME HNOS SRL.pdf"
   },
+  "000010": {
+    "razon_social": "CARNES EL PICHON SA",
+    "archivo": "000010_CARNES EL PICHON SA.pdf"
+  },
   "000013": {
     "razon_social": "COMPAÑÍA PORCINA SA",
     "archivo": "000013_COMPAÑÍA PORCINA SA.pdf"
@@ -226,6 +230,10 @@
   "000089": {
     "razon_social": "MARTINEZ SERGIO HUGO",
     "archivo": "000089_MARTINEZ SERGIO HUGO.pdf"
+  },
+  "000091": {
+    "razon_social": "SERVICIOS AGROPECUARIOS DE ENT",
+    "archivo": "000091_SERVICIOS AGROPECUARIOS DE ENT.pdf"
   },
   "000092": {
     "razon_social": "DON SIFREDO SA",
@@ -659,6 +667,10 @@
     "razon_social": "BARACUTEY AGROPECUARIA S.R.L",
     "archivo": "000372_BARACUTEY AGROPECUARIA S.R.L.pdf"
   },
+  "000374": {
+    "razon_social": "CIPRIAN ALEJANDRO OSCAR",
+    "archivo": "000374_CIPRIAN ALEJANDRO OSCAR.pdf"
+  },
   "000375": {
     "razon_social": "CIAN ALFREDO Y JUAN CARLOS",
     "archivo": "000375_CIAN ALFREDO Y JUAN CARLOS.pdf"
@@ -711,9 +723,17 @@
     "razon_social": "CERDO ARGENTINO SA",
     "archivo": "000416_CERDO ARGENTINO SA.pdf"
   },
+  "000423": {
+    "razon_social": "GC ALIMENTOS EN PIE S.R.L",
+    "archivo": "000423_GC ALIMENTOS EN PIE S.R.L.pdf"
+  },
   "000426": {
     "razon_social": "ESTABLECIMIENTO SAN CAYETANO S",
     "archivo": "000426_ESTABLECIMIENTO SAN CAYETANO S.pdf"
+  },
+  "000430": {
+    "razon_social": "PORVACAGRI S.A.",
+    "archivo": "000430_PORVACAGRI S.A..pdf"
   },
   "000433": {
     "razon_social": "CARDINALI OSCAR LUIS",
@@ -1015,6 +1035,10 @@
     "razon_social": "CERVERA SERGIO OSCAR",
     "archivo": "000692_CERVERA SERGIO OSCAR.pdf"
   },
+  "000694": {
+    "razon_social": "PAULUCCI SILVANA ESTER",
+    "archivo": "000694_PAULUCCI SILVANA ESTER.pdf"
+  },
   "000700": {
     "razon_social": "FAYFARA S.A.",
     "archivo": "000700_FAYFARA S.A..pdf"
@@ -1187,6 +1211,10 @@
     "razon_social": "GRANJA PRODUCIR S.A.S.",
     "archivo": "000784_GRANJA PRODUCIR S.A.S..pdf"
   },
+  "000785": {
+    "razon_social": "TEFI S.A.",
+    "archivo": "000785_TEFI S.A..pdf"
+  },
   "000787": {
     "razon_social": "PEPE ANNIBALI S.A.",
     "archivo": "000787_PEPE ANNIBALI S.A..pdf"
@@ -1198,6 +1226,10 @@
   "000789": {
     "razon_social": "SAN JUAN DE TOTORAL S A",
     "archivo": "000789_SAN JUAN DE TOTORAL S A.pdf"
+  },
+  "000791": {
+    "razon_social": "LA TATA S. A. S.",
+    "archivo": "000791_LA TATA S. A. S..pdf"
   },
   "000792": {
     "razon_social": "RAUCH CRISTIAN F, RAUCH SERGIO",
@@ -1411,9 +1443,9 @@
     "razon_social": "PRITCHARD JORGE MARCELO",
     "archivo": "000877_PRITCHARD JORGE MARCELO.pdf"
   },
-  "000880": {
-    "razon_social": "LEÑO S A",
-    "archivo": "000880_LEÑO S A.pdf"
+  "000881": {
+    "razon_social": "SQUIVO GASTON",
+    "archivo": "000881_SQUIVO GASTON.pdf"
   },
   "000885": {
     "razon_social": "ROBIN MARIANO MIGUEL",
@@ -1510,6 +1542,10 @@
   "000916": {
     "razon_social": "EL NUEVO CERDO S.R.L.",
     "archivo": "000916_EL NUEVO CERDO S.R.L..pdf"
+  },
+  "000917": {
+    "razon_social": "LOS NEGRITOS S.R.L.",
+    "archivo": "000917_LOS NEGRITOS S.R.L..pdf"
   },
   "000918": {
     "razon_social": "NAPREDAK S. R. L.",
