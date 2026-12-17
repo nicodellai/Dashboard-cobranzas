@@ -7,10 +7,6 @@
     "razon_social": "AGROBI SA",
     "archivo": "000002_AGROBI SA.pdf"
   },
-  "000004": {
-    "razon_social": "AMPUERO",
-    "archivo": "000004_AMPUERO.pdf"
-  },
   "000005": {
     "razon_social": "BELETTI CECIL RAMON",
     "archivo": "000005_BELETTI CECIL RAMON.pdf"
@@ -319,10 +315,6 @@
     "razon_social": "INSPECTORIA SALESIANA ARGENTIN",
     "archivo": "000146_INSPECTORIA SALESIANA ARGENTIN.pdf"
   },
-  "000147": {
-    "razon_social": "KRANEVITTER MARIO OMAR",
-    "archivo": "000147_KRANEVITTER MARIO OMAR.pdf"
-  },
   "000148": {
     "razon_social": "MORLINI ALEXIS",
     "archivo": "000148_MORLINI ALEXIS.pdf"
@@ -495,6 +487,10 @@
     "razon_social": "D-COM SRL",
     "archivo": "000246_D-COM SRL.pdf"
   },
+  "000247": {
+    "razon_social": "GENOVA SRL",
+    "archivo": "000247_GENOVA SRL.pdf"
+  },
   "000250": {
     "razon_social": "UPL SA",
     "archivo": "000250_UPL SA.pdf"
@@ -554,10 +550,6 @@
   "000305": {
     "razon_social": "MARCO FERNANDO",
     "archivo": "000305_MARCO FERNANDO.pdf"
-  },
-  "000306": {
-    "razon_social": "ROBLEDO PABLO TOMAS",
-    "archivo": "000306_ROBLEDO PABLO TOMAS.pdf"
   },
   "000310": {
     "razon_social": "CAPPELLINO SERGIO",
