@@ -2926,6 +2926,50 @@ tr:hover td,
 }
 
 
+/* Resumen global de cobranzas pendientes de carga. */
+.cobranzas-saldo-resumen {
+    width: min(100%, 570px);
+    margin: 0 0 18px;
+    padding: 8px 16px 12px;
+    background: #22212a;
+    border: 1px solid #494653;
+    border-radius: 10px;
+}
+.cobranzas-saldo-resumen dl { margin: 0; }
+.cobranzas-saldo-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    padding: 10px 0;
+}
+.cobranzas-saldo-row dt {
+    color: #e4e3e7;
+    font-size: 14px;
+    font-weight: 700;
+}
+.cobranzas-saldo-row dd {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.cobranzas-saldo-real {
+    border-top: 2px solid #d10074;
+    padding-top: 12px;
+}
+.cobranzas-saldo-real dt { color: #fff; font-size: 16px; }
+.cobranzas-saldo-real dd { color: #ff9dd0; font-size: 23px; }
+.cobranzas-saldo-resumen .cobranzas-saldo-nota {
+    margin: 4px 0 0;
+    color: #c7c7cb;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
 /* Evolución status: matriz histórica con códigos y razones fijas */
  .status-overview { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:16px; margin:12px 0 6px; }
 .status-chart-panel { background:#22212a; border:1px solid #494653; border-radius:10px; padding:8px 12px; min-width:0; }
@@ -3156,6 +3200,28 @@ tr:hover td,
     <p>
         Registro consolidado desde Compensaciones, Echeqs, Cheques Físicos, Transferencias y Retenciones.
     </p>
+
+    <div class="cobranzas-saldo-resumen" aria-label="Saldo adeudado y cobranzas pendientes de carga">
+        <dl>
+            <div class="cobranzas-saldo-row">
+                <dt>Saldo adeudado total</dt>
+                <dd id="cobranzasSaldoAdeudado">$3.861.903.846,59</dd>
+            </div>
+            <div class="cobranzas-saldo-row">
+                <dt>Pendiente de cargar</dt>
+                <dd id="cobranzasPendienteCargar">$96.191.497,51</dd>
+            </div>
+            <div class="cobranzas-saldo-row cobranzas-saldo-real">
+                <dt>Saldo real</dt>
+                <dd id="cobranzasSaldoReal">$3.765.712.349,08</dd>
+            </div>
+        </dl>
+        <p class="cobranzas-saldo-nota">
+            24/12/2026 al 28/12/2026 (5 días corridos) ·
+            51 registros con NO en Tango, sin clientes desconocidos.
+            Saldo real estimado = saldo adeudado total menos pendiente de cargar.
+        </p>
+    </div>
 
     <div class="table-wrap">
         <table id="tablaCobros">
