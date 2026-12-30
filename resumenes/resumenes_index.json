@@ -15,9 +15,9 @@
     "razon_social": "BELETTI CECIL RAMON",
     "archivo": "000005_BELETTI CECIL RAMON.pdf"
   },
-  "000006": {
-    "razon_social": "BELTRAMO SH",
-    "archivo": "000006_BELTRAMO SH.pdf"
+  "000007": {
+    "razon_social": "BERTELLO LUIS GASPAR E HIJOS -",
+    "archivo": "000007_BERTELLO LUIS GASPAR E HIJOS -.pdf"
   },
   "000008": {
     "razon_social": "BRALU SA",
@@ -267,9 +267,9 @@
     "razon_social": "GREEN PORK SA",
     "archivo": "000105_GREEN PORK SA.pdf"
   },
-  "000115": {
-    "razon_social": "GIOVANELLA MATIAS",
-    "archivo": "000115_GIOVANELLA MATIAS.pdf"
+  "000110": {
+    "razon_social": "BERRINO, ALEJANDRO FABIAN",
+    "archivo": "000110_BERRINO, ALEJANDRO FABIAN.pdf"
   },
   "000117": {
     "razon_social": "MEDINA, MARCELO FERNANDO",
@@ -283,9 +283,9 @@
     "razon_social": "ODDI MIGUEL ANGEL",
     "archivo": "000121_ODDI MIGUEL ANGEL.pdf"
   },
-  "000125": {
-    "razon_social": "RASINO MARIO RICARDO",
-    "archivo": "000125_RASINO MARIO RICARDO.pdf"
+  "000122": {
+    "razon_social": "LA NATALIA S.A.",
+    "archivo": "000122_LA NATALIA S.A..pdf"
   },
   "000128": {
     "razon_social": "POZO DE LA VEGA SA",
@@ -298,6 +298,10 @@
   "000131": {
     "razon_social": "CIRAVEGNA MARCELO ARIEL",
     "archivo": "000131_CIRAVEGNA MARCELO ARIEL.pdf"
+  },
+  "000132": {
+    "razon_social": "FUNDACION SAN LUIS ORIONE",
+    "archivo": "000132_FUNDACION SAN LUIS ORIONE.pdf"
   },
   "000134": {
     "razon_social": "SCORTTI SEBASTIAN IGNACIO",
@@ -427,10 +431,6 @@
     "razon_social": "E. Y A. RODRIGUEZ S.R.L.",
     "archivo": "000204_E. Y A. RODRIGUEZ S.R.L..pdf"
   },
-  "000205": {
-    "razon_social": "RAPOLA MARTIN GABRIEL",
-    "archivo": "000205_RAPOLA MARTIN GABRIEL.pdf"
-  },
   "000208": {
     "razon_social": "ESTABLECIMIENTO VIDA S.H",
     "archivo": "000208_ESTABLECIMIENTO VIDA S.H.pdf"
@@ -507,10 +507,6 @@
     "razon_social": "EL MATE SA",
     "archivo": "000251_EL MATE SA.pdf"
   },
-  "000254": {
-    "razon_social": "CARPI ERALDO ESTANISLAO",
-    "archivo": "000254_CARPI ERALDO ESTANISLAO.pdf"
-  },
   "000259": {
     "razon_social": "SEPOR SA",
     "archivo": "000259_SEPOR SA.pdf"
@@ -542,10 +538,6 @@
   "000285": {
     "razon_social": "GALERA IGNACIO ESTEBAN",
     "archivo": "000285_GALERA IGNACIO ESTEBAN.pdf"
-  },
-  "000290": {
-    "razon_social": "PEDRON BRUNO ANDRES",
-    "archivo": "000290_PEDRON BRUNO ANDRES.pdf"
   },
   "000291": {
     "razon_social": "LAMANA MARIANO MARTIN",
@@ -863,6 +855,10 @@
     "razon_social": "PORTA HEBER FLAVIO",
     "archivo": "000525_PORTA HEBER FLAVIO.pdf"
   },
+  "000527": {
+    "razon_social": "ROMERO WALDO ALBERTO",
+    "archivo": "000527_ROMERO WALDO ALBERTO.pdf"
+  },
   "000529": {
     "razon_social": "ZAYAS LELIS VLADIMIR",
     "archivo": "000529_ZAYAS LELIS VLADIMIR.pdf"
@@ -874,6 +870,10 @@
   "000538": {
     "razon_social": "YLA KHADE  SRL",
     "archivo": "000538_YLA KHADE SRL.pdf"
+  },
+  "000540": {
+    "razon_social": "CAMINOTTI SEBASTIAN RUBEN",
+    "archivo": "000540_CAMINOTTI SEBASTIAN RUBEN.pdf"
   },
   "000543": {
     "razon_social": "AGADIS S.A",
@@ -914,6 +914,10 @@
   "000574": {
     "razon_social": "CRAVERO GABRIEL MARIA",
     "archivo": "000574_CRAVERO GABRIEL MARIA.pdf"
+  },
+  "000577": {
+    "razon_social": "CORRALES DE CARRILOBO SA",
+    "archivo": "000577_CORRALES DE CARRILOBO SA.pdf"
   },
   "000578": {
     "razon_social": "LA PIARA SRL",
@@ -1031,10 +1035,6 @@
     "razon_social": "CERVERA SERGIO OSCAR",
     "archivo": "000692_CERVERA SERGIO OSCAR.pdf"
   },
-  "000694": {
-    "razon_social": "PAULUCCI SILVANA ESTER",
-    "archivo": "000694_PAULUCCI SILVANA ESTER.pdf"
-  },
   "000700": {
     "razon_social": "FAYFARA S.A.",
     "archivo": "000700_FAYFARA S.A..pdf"
@@ -1099,10 +1099,6 @@
     "razon_social": "MORENO MARIANO EDMUNDO",
     "archivo": "000737_MORENO MARIANO EDMUNDO.pdf"
   },
-  "000739": {
-    "razon_social": "CRIADERO INTENSIVO S A",
-    "archivo": "000739_CRIADERO INTENSIVO S A.pdf"
-  },
   "000745": {
     "razon_social": "AGUILERA EDUARDO SEBASTIAN",
     "archivo": "000745_AGUILERA EDUARDO SEBASTIAN.pdf"
@@ -1142,6 +1138,10 @@
   "000757": {
     "razon_social": "CONSULTERRA S.A.",
     "archivo": "000757_CONSULTERRA S.A..pdf"
+  },
+  "000758": {
+    "razon_social": "MARRONE JUAN CARLOS",
+    "archivo": "000758_MARRONE JUAN CARLOS.pdf"
   },
   "000759": {
     "razon_social": "GUILLEN JUAN MIGUEL",
@@ -1207,6 +1207,10 @@
     "razon_social": "GRANJA PRODUCIR S.A.S.",
     "archivo": "000784_GRANJA PRODUCIR S.A.S..pdf"
   },
+  "000785": {
+    "razon_social": "TEFI S.A.",
+    "archivo": "000785_TEFI S.A..pdf"
+  },
   "000787": {
     "razon_social": "PEPE ANNIBALI S.A.",
     "archivo": "000787_PEPE ANNIBALI S.A..pdf"
@@ -1266,6 +1270,10 @@
   "000808": {
     "razon_social": "ARROYO JOSE EMILIO",
     "archivo": "000808_ARROYO JOSE EMILIO.pdf"
+  },
+  "000809": {
+    "razon_social": "ASOCIACION CIVIL COLONIA JAIME",
+    "archivo": "000809_ASOCIACION CIVIL COLONIA JAIME.pdf"
   },
   "000810": {
     "razon_social": "RUSSO FAUSTINO",
@@ -1435,6 +1443,10 @@
     "razon_social": "PRITCHARD JORGE MARCELO",
     "archivo": "000877_PRITCHARD JORGE MARCELO.pdf"
   },
+  "000880": {
+    "razon_social": "LEÑO S A",
+    "archivo": "000880_LEÑO S A.pdf"
+  },
   "000881": {
     "razon_social": "SQUIVO GASTON",
     "archivo": "000881_SQUIVO GASTON.pdf"
@@ -1583,9 +1595,9 @@
     "razon_social": "VALCAN SRL",
     "archivo": "000932_VALCAN SRL.pdf"
   },
-  "000936": {
-    "razon_social": "MADALU S. R. L.",
-    "archivo": "000936_MADALU S. R. L..pdf"
+  "000938": {
+    "razon_social": "BOCCO PABLO JUAN",
+    "archivo": "000938_BOCCO PABLO JUAN.pdf"
   },
   "000941": {
     "razon_social": "ACUÑA ANDREA VERONICA",
@@ -1618,6 +1630,10 @@
   "000950": {
     "razon_social": "GRIBAUDO RAMON OSCAR",
     "archivo": "000950_GRIBAUDO RAMON OSCAR.pdf"
+  },
+  "000951": {
+    "razon_social": "LOPEZ LUCRECIA DANIELA BARBARA",
+    "archivo": "000951_LOPEZ LUCRECIA DANIELA BARBARA.pdf"
   },
   "000952": {
     "razon_social": "AGROPECUARIA Y CABAÑA PORCINA",
@@ -1654,5 +1670,9 @@
   "000963": {
     "razon_social": "OTESAN SA",
     "archivo": "000963_OTESAN SA.pdf"
+  },
+  "000965": {
+    "razon_social": "DE HAES HNOS. S.R.L.",
+    "archivo": "000965_DE HAES HNOS. S.R.L..pdf"
   }
 }
